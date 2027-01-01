@@ -12,7 +12,7 @@ Static HTML, CSS and vanilla JavaScript, using Bootstrap, Tiny Slider and Font A
 | --- | --- |
 | `index.html` | Homepage |
 | `oferta/index.html` | Quote request page with the embedded Google Form |
-| `about.html`, `blog.html`, `blog/index.html`, `cart.html`, `checkout.html`, `contact.html`, `services.html`, `shop.html`, `thankyou.html` | Additional pages retained from the original template and a separate blog page. Only the homepage and `/oferta/` are listed in `sitemap.xml`. |
+| `about.html`, `blog.html`, `blog/index.html`, `cart.html`, `checkout.html`, `contact.html`, `services.html`, `shop.html`, `thankyou.html` | Additional pages, including two blog pages (`blog.html` and `blog/index.html`); most are retained from the original template. Only the homepage and `/oferta/` are listed in `sitemap.xml`. |
 | `css/style.css` | Website styles served to visitors, including the brand colour variables |
 | `css/bootstrap.min.css`, `css/tiny-slider.css` | Third-party stylesheets |
 | `scss/style.scss` | SCSS version of the website styles. It differs from `css/style.css`; there is no automated build that compiles it. |
@@ -38,11 +38,11 @@ Then open http://127.0.0.1:8000/ and http://127.0.0.1:8000/oferta/. Local pages 
 
 ## Deployment
 
-The website is hosted on Hostico. The GitHub Actions workflow `.github/workflows/main.yml` runs on every push to `main` and can also be started manually. It uploads the repository over FTP to `ftp.customob.ro` using `SamKirkland/FTP-Deploy-Action@4.0.0` and the GitHub secret `FTP_PASSWORD_MAIN`.
+The website is hosted on Hostico. The GitHub Actions workflow `.github/workflows/main.yml` runs on every push to `main` and can also be started manually. It uploads the repository over FTP to `ftp.customob.ro` using `SamKirkland/FTP-Deploy-Action@4.0.0` and the GitHub secret `FTP_PASSWORD_MAIN`. A push whose commit message contains `[skip ci]` or another GitHub-recognised skip token will not trigger the workflow.
 
-**Merging to `main` deploys directly to production.** With `clean-dir: true`, the deployment removes server files from the target directory that are not in the uploaded content.
+**Merging to `main` deploys directly to production.** The workflow sets `clean-dir: true`, but that input is not recognised by `SamKirkland/FTP-Deploy-Action@4.0.0` and has no effect. The action tracks previously uploaded files in a server-side state file (`.ftp-deploy-sync-state.json`) and removes files that were previously tracked but are no longer in the uploaded set (whether removed from the repository or newly excluded). It does not delete files on the server that were never tracked by the action.
 
-The upload excludes `.git/**`, `.github/**`, `.githooks/**`, `scripts/**`, `node_modules/**`, `.DS_Store`, `.gitignore`, `.gitattributes`, `README.md` and `readme.md`. Other files, including `AGENTS.md` and `CHANGELOG.md`, are uploaded and can be publicly accessed.
+The upload excludes `.git/**`, `.github/**`, `.githooks/**`, `scripts/**`, `node_modules/**`, `.DS_Store`, `.gitignore`, `.gitattributes`, `README.md`, `readme.md`, `AGENTS.md` and `CHANGELOG.md`.
 
 ## Brand
 
@@ -54,7 +54,7 @@ The upload excludes `.git/**`, `.github/**`, `.githooks/**`, `scripts/**`, `node
 | Dark | `#090808` |
 | Light | `#F6F6F6` |
 
-Fonts: **Raleway** and **Crimson Text**, loaded from Google Fonts in `css/style.css`.
+Fonts: **Raleway** and **Crimson Text**, referenced in `css/style.css`. Note: the `@import` for Google Fonts is placed after other CSS rules in that file; browsers ignore it in that position. This is a known issue and is not fixed in this PR.
 
 ## Third-party services
 
@@ -63,7 +63,7 @@ Fonts: **Raleway** and **Crimson Text**, loaded from Google Fonts in `css/style.
 - **Ahrefs Analytics**: additional analytics script on the homepage and quote page.
 - **Sheety**: receives newsletter subscriptions from `js/newsletter.js`.
 - **Google Forms**: embedded quote request form on `/oferta/`.
-- **Google Fonts**: Raleway and Crimson Text.
+- **Google Fonts**: Raleway and Crimson Text (referenced in `css/style.css`, but the `@import` is placed after other CSS rules; browsers ignore it in that position — known issue, not fixed in this PR).
 - **cdnjs**: Font Awesome.
 
 ## Contributing

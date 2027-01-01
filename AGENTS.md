@@ -4,9 +4,9 @@ Rules for agents and contributors working on the CustoMob website. See [README.m
 
 ## Production
 
-- `main` is production. Every push to `main` immediately triggers `.github/workflows/main.yml`, which uploads the repository over FTP to customob.ro. The workflow can also be run manually; do not start it manually without George's explicit OK.
-- The deployment uses `clean-dir: true`, which can delete files on the server that are not in the repository. Do not remove files or change deployment settings without checking the effect on production.
-- This repository is public, and most files committed here are also uploaded to the public web root. Only the paths excluded in the workflow, including `README.md`, are left out of the upload. Do not commit confidential information.
+- `main` is production. Every push to `main` immediately triggers `.github/workflows/main.yml`, which uploads the repository over FTP to customob.ro. The workflow can also be run manually; do not start it manually without George's explicit OK. A push whose commit message contains `[skip ci]` or another GitHub-recognised skip token will bypass the workflow.
+- The deployment tracks previously uploaded files in a server-side state file (`.ftp-deploy-sync-state.json`) and removes files that were previously tracked but are no longer in the uploaded set. The `clean-dir: true` setting in the workflow is not a recognised input for the pinned action version and has no effect. The action does not delete files on the server that were never tracked. Do not remove files or change deployment settings without checking the effect on production.
+- This repository is public, and most files committed here are also uploaded to the public web root. Only the paths excluded in the workflow are left out of the upload; see `.github/workflows/main.yml` for the full list. Do not commit confidential information.
 
 ## Git and pull requests
 
@@ -44,4 +44,4 @@ Rules for agents and contributors working on the CustoMob website. See [README.m
 ## Rollback
 
 - Open a pull request that reverts the problematic pull request, have it reviewed, and get George's OK to merge it. Merging the revert into `main` redeploys through the same workflow.
-- Check the workflow run and the live website afterwards. Files that existed only on the server and were removed by `clean-dir` are not restored by a Git revert.
+- Check the workflow run and the live website afterwards. Files removed from the repository are also removed from the server on the next deployment; a Git revert that restores them to the repository will cause them to be re-uploaded. Server-only files that were never tracked by the action are not affected by a revert deployment.

@@ -12,3 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README.md describing the website, stack, repository structure, local preview, deployment, brand and third-party services.
 - AGENTS.md with contribution, review, production deployment, security and content rules.
 - CHANGELOG.md to record notable changes.
+
+### Changed
+
+- Added `AGENTS.md` and `CHANGELOG.md` to the FTP deploy exclude list in `.github/workflows/main.yml` to prevent them from being published to the public web root.

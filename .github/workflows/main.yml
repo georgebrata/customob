@@ -48,3 +48,5 @@ jobs:
             .gitattributes
             README.md
             readme.md
+            AGENTS.md
+            CHANGELOG.md
