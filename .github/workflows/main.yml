@@ -37,14 +37,4 @@ jobs:
           password: ${{secrets.FTP_PASSWORD_MAIN}}
           local-dir: ./
           clean-dir: true
-          exclude: |
-            .git/**
-            .github/**
-            .githooks/**
-            scripts/**
-            node_modules/**
-            .DS_Store
-            .gitignore
-            .gitattributes
-            README.md
-            readme.md
+          exclude: '[.git/**, .github/**, .githooks/**, scripts/**, node_modules/**, .DS_Store, .gitignore, .gitattributes, README.md, readme.md, AGENTS.md, CHANGELOG.md]'
