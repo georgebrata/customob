@@ -16,3 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Added `AGENTS.md` and `CHANGELOG.md` to the FTP deploy exclude list in `.github/workflows/main.yml` to prevent them from being published to the public web root.
+
+### Fixed
+
+- Rewrote the `exclude` value in `.github/workflows/main.yml` to the bracketed comma-separated format required by `SamKirkland/FTP-Deploy-Action@4.0.0`; the previous multi-line YAML block format was not parsed by the action and excludes were never applied.

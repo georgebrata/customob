@@ -4,7 +4,7 @@
 
 ## Stack
 
-Static HTML, CSS and vanilla JavaScript, using Bootstrap, Tiny Slider and Font Awesome. Bootstrap and Tiny Slider are stored in the repository; Font Awesome and the brand fonts are loaded from external CDNs. There is no package manager, build step, CMS or database.
+Static HTML, CSS and vanilla JavaScript, using Bootstrap, Tiny Slider and Font Awesome. Bootstrap and Tiny Slider are stored in the repository; Font Awesome is loaded from cdnjs. The brand fonts Raleway and Crimson Text are referenced in `css/style.css` via a Google Fonts `@import`, but that import appears after other CSS rules and browsers ignore it; the fonts do not currently load (see the known issue in the Brand section). There is no package manager, build step, CMS or database.
 
 ## Repository structure
 
@@ -42,7 +42,7 @@ The website is hosted on Hostico. The GitHub Actions workflow `.github/workflows
 
 **Merging to `main` deploys directly to production.** The workflow sets `clean-dir: true`, but that input is not recognised by `SamKirkland/FTP-Deploy-Action@4.0.0` and has no effect. The action tracks previously uploaded files in a server-side state file (`.ftp-deploy-sync-state.json`) and removes files that were previously tracked but are no longer in the uploaded set (whether removed from the repository or newly excluded). It does not delete files on the server that were never tracked by the action.
 
-The upload excludes `.git/**`, `.github/**`, `.githooks/**`, `scripts/**`, `node_modules/**`, `.DS_Store`, `.gitignore`, `.gitattributes`, `README.md`, `readme.md`, `AGENTS.md` and `CHANGELOG.md`.
+The upload excludes `.git/**`, `.github/**`, `.githooks/**`, `scripts/**`, `node_modules/**`, `.DS_Store`, `.gitignore`, `.gitattributes`, `README.md`, `readme.md`, `AGENTS.md` and `CHANGELOG.md`. Note: before this PR the exclude value used a multi-line YAML block that `SamKirkland/FTP-Deploy-Action@4.0.0` does not parse; no files were excluded. The first deployment after merging this PR will remove previously tracked copies of these files from the server.
 
 ## Brand
 
