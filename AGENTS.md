@@ -33,7 +33,7 @@ Rules for agents and contributors working on the CustoMob website. See [README.m
 - Meet **WCAG 2.2 AA** and design mobile-first, keeping the brand colours and fonts listed in [README.md](README.md).
 - Meet Core Web Vitals: **LCP < 2.5 s**, **INP < 200 ms**, **CLS < 0.1**.
 - Preview changes locally and check the affected pages and links.
-- When changing styles, note that `css/style.css` is what the website serves and that `scss/style.scss` has drifted from it. No deployment step compiles SCSS.
+- When changing styles, note that `css/style.css` is what the website serves. `scss/style.scss` contains a brand-token reference stub and is not compiled; do not compile it over `css/style.css`. No deployment step compiles SCSS.
 
 ## Content
 
