@@ -16,8 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--cm-*` canonical CSS custom properties in `css/style.css (:root)`: `--cm-primary`, `--cm-secondary`, `--cm-tertiary`, `--cm-dark`, `--cm-light`, `--cm-background`, `--cm-text`, `--cm-font-heading`, `--cm-font-body`, plus RGB triplets for alpha compositing.
 - Google Fonts preconnect and `<link rel="stylesheet">` for Raleway (500–800) and Crimson Text (400, 600, 700) in all 11 HTML pages, using `display=swap`.
 - `<meta name="theme-color" content="#D67E4F">` on all 11 pages.
-- Modern `assets/favicon/` links on the 8 pages that previously lacked them (about, blog.html, blog/index.html, cart, checkout, contact, services, shop, thankyou).
-- Diamond wooden-frame logo (`assets/favicon/web-app-manifest-192x192.png`) in the header navbar and, where a footer logo section exists, in the footer of all pages.
+- Modern `assets/favicon/` links on the 8 pages that previously lacked them (about, blog.html, cart, checkout, contact, services, shop, thankyou). `index.html`, `oferta/index.html` and `blog/index.html` already had modern favicon links.
+- `assets/favicon/logo-128.webp`: 128 × 128 px WebP optimised from the 192 × 192 PNG (4.3 KB, for 64 px display at 2× Retina quality), used as the primary logo source with the PNG as fallback.
+- Diamond wooden-frame logo (`<picture>` with WebP source + PNG fallback, displayed at 64 px height) in the header navbar and, where a footer logo section exists, in the footer of all pages.
 
 ### Changed
 
@@ -28,7 +29,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `assets/favicon/site.webmanifest`: `theme_color` changed from `#ffffff` to `#D67E4F`; `background_color` changed from `#ffffff` to `#F6F6F6`.
 - `images/dots-yellow.svg`: recoloured from template yellow `#F9BF29` to brand primary `#D67E4F`.
 - `images/dots-green.svg`: recoloured from template green `#35736E` to brand secondary `#9B5940`.
-- Slogan standardised to "Tu visezi, noi proiectăm." (with diacritics and comma) everywhere it appears.
 - Favicon links on `oferta/index.html` and `blog/index.html` standardised to absolute paths (`/assets/favicon/…`).
 
 ### Fixed
@@ -47,9 +47,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Footer wordmark and social icons: `#D67E4F` on `#F6F6F6` (was 2.79:1) → `#9B5940` (4.99:1 ✓).
   - Social icon hover text: `#F6F6F6` on `#D67E4F` (was 2.79:1) → `#090808` (6.63:1 ✓).
   - Testimonial slider hover: `#F6F6F6` on `#D67E4F` (was 2.79:1) → `#090808` (6.63:1 ✓).
-  - Footer/product link hover: `rgba(47,47,47,.5)` on `#F6F6F6` (was ~2.88:1) → `rgba(9,8,8,.5)` on `#F6F6F6`.
+  - Footer/product link hover: `rgba(47,47,47,.5)` → `var(--cm-tertiary)` `#693A32` on `#F6F6F6` (8.63:1 ✓ for text).
   - List markers and bullets: `#D67E4F` on `#F6F6F6` (was 2.79:1) → `#9B5940` (4.99:1 ✓).
-  - Form focus border: `#D67E4F` on white (was 2.79:1 non-text) → `#9B5940` (4.99:1 ✓).
+  - Form focus border: `#D67E4F` on white (was 2.79:1 non-text) → `#9B5940` (5.39:1 ✓ on white).
   - Service icon foreground: `#F6F6F6` on `#D67E4F` (was 2.79:1) → `#090808` (6.63:1 ✓).
   - Copyright link hover: `#D67E4F` on `#F6F6F6` (was 2.79:1) → `#9B5940` (4.99:1 ✓).
   - `.text-primary` utility: `#D67E4F` on light (was 2.79:1) → `#9B5940` (4.99:1 ✓).

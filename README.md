@@ -4,7 +4,7 @@
 
 ## Stack
 
-Static HTML, CSS and vanilla JavaScript, using Bootstrap, Tiny Slider and Font Awesome. Bootstrap and Tiny Slider are stored in the repository; Font Awesome is loaded from cdnjs. The brand fonts Raleway and Crimson Text are referenced in `css/style.css` via a Google Fonts `@import`, but that import appears after other CSS rules and browsers ignore it; the fonts do not currently load (see the known issue in the Brand section). There is no package manager, build step, CMS or database.
+Static HTML, CSS and vanilla JavaScript, using Bootstrap, Tiny Slider and Font Awesome. Bootstrap and Tiny Slider are stored in the repository; Font Awesome is loaded from cdnjs. The brand fonts Raleway and Crimson Text are loaded via Google Fonts `<link>` tags with preconnect hints in every HTML page. There is no package manager, build step, CMS or database.
 
 ## Repository structure
 
@@ -15,7 +15,7 @@ Static HTML, CSS and vanilla JavaScript, using Bootstrap, Tiny Slider and Font A
 | `about.html`, `blog.html`, `blog/index.html`, `cart.html`, `checkout.html`, `contact.html`, `services.html`, `shop.html`, `thankyou.html` | Additional pages, including two blog pages (`blog.html` and `blog/index.html`); most are retained from the original template. Only the homepage and `/oferta/` are listed in `sitemap.xml`. |
 | `css/style.css` | Website styles served to visitors, including the brand colour variables |
 | `css/bootstrap.min.css`, `css/tiny-slider.css` | Third-party stylesheets |
-| `scss/style.scss` | SCSS version of the website styles. It differs from `css/style.css`; there is no automated build that compiles it. |
+| `scss/style.scss` | Brand-token reference stub matching `css/style.css`. There is no automated build that compiles it; `css/style.css` is the canonical source served to visitors. |
 | `js/` | `bootstrap.bundle.min.js`, `tiny-slider.js`, `custom.js` (testimonial slider and quantity controls), `newsletter.js` (newsletter signup) and `typing-animation.js` (homepage text animation) |
 | `images/` | PNG, JPG and SVG images |
 | `assets/favicon/`, `favicon.png` | Favicons and web app manifest |
@@ -68,7 +68,7 @@ Define and consume these tokens through the `--cm-*` custom properties in `css/s
 
 | Role | Family | CSS token | Weights in use |
 | --- | --- | --- | --- |
-| Headings | Raleway | `--cm-font-heading` | 500 (nav), 600 (buttons), 700 (headings), 800 (wordmark) |
+| Headings | Raleway | `--cm-font-heading` | 500 (nav), 600 (buttons), 700 (headings), 800 (`.product-item strong`) |
 | Body | Crimson Text | `--cm-font-body` | 400 (body), 600 (semibold), 700 (bold) |
 
 Fonts are loaded via `<link rel="stylesheet">` and two `<link rel="preconnect">` tags in every HTML page, with `display=swap`. The Google Fonts `@import` that previously appeared after other CSS rules (causing browsers to ignore it) has been removed.
@@ -81,7 +81,8 @@ The primary logo is the wooden diamond-frame with **CUSTOMOB** lettering, the M 
 
 | File | Size | Use |
 | --- | --- | --- |
-| `web-app-manifest-192x192.png` | 192 × 192 px | Header and footer logo (displayed at 48 px height) |
+| `logo-128.webp` | 128 × 128 px | Header and footer logo primary source (4 KB, served at 64 px display height, 2× Retina quality) |
+| `web-app-manifest-192x192.png` | 192 × 192 px | Header/footer logo PNG fallback; also PWA manifest icon |
 | `web-app-manifest-512x512.png` | 512 × 512 px | High-DPI contexts, social sharing |
 | `apple-touch-icon.png` | 180 × 180 px | iOS home screen |
 | `favicon-96x96.png` | 96 × 96 px | Browser favicon |
@@ -114,7 +115,7 @@ Use the Romanian diacritics (ă, î, etc.). End with a full stop when used as a 
 - **Ahrefs Analytics**: additional analytics script on the homepage and quote page.
 - **Sheety**: receives newsletter subscriptions from `js/newsletter.js`.
 - **Google Forms**: embedded quote request form on `/oferta/`.
-- **Google Fonts**: Raleway and Crimson Text (referenced in `css/style.css`, but the `@import` is placed after other CSS rules; browsers ignore it in that position — known issue, not fixed in this PR).
+- **Google Fonts**: Raleway and Crimson Text, loaded via `<link rel="preconnect">` and `<link rel="stylesheet">` tags in every HTML page with `display=swap`.
 - **cdnjs**: Font Awesome.
 
 ## Contributing
