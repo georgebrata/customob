@@ -19,28 +19,46 @@
 /* CSS Variables */
 
 :root {
-  --primary-color: #d67e4f;
-  --secondary-color: #9B5940;
-  --tertiary-color: #693A32;
-  --dark-color: #090808;
-  --light-color: #F6F6F6;
-  --lighter-color: #eff2f1;
-  --body-color: #6a6a6a;
+  /* ── Canonical brand tokens ─────────────────────────────────────── */
+  --cm-primary:   #D67E4F;   /* signature orange — large areas, hero, navbar */
+  --cm-secondary: #9B5940;   /* accessible action — buttons, links, text on light */
+  --cm-tertiary:  #693A32;   /* dark brown — hover states, muted text, focus rings */
+  --cm-dark:      #090808;   /* near-black — main text, headings, text on orange */
+  --cm-light:     #F6F6F6;   /* off-white — page background, text on dark/brown */
+
+  /* ── Semantic aliases ───────────────────────────────────────────── */
+  --cm-background:   var(--cm-light);
+  --cm-text:         var(--cm-dark);
+  --cm-font-heading: "Raleway", Arial, Helvetica, sans-serif;
+  --cm-font-body:    "Crimson Text", Georgia, "Times New Roman", serif;
+
+  /* ── RGB triplets for alpha compositing ────────────────────────── */
+  --cm-primary-rgb:   214, 126, 79;
+  --cm-secondary-rgb: 155, 89, 64;
+  --cm-dark-rgb:      9, 8, 8;
+
+  /* ── Legacy aliases (backwards compat) ─────────────────────────── */
+  --primary-color:   var(--cm-primary);
+  --secondary-color: var(--cm-secondary);
+  --tertiary-color:  var(--cm-tertiary);
+  --dark-color:      var(--cm-dark);
+  --light-color:     var(--cm-light);
+  --body-color:      var(--cm-dark);
 }
 
-@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Crimson+Text:wght@400;600;700&display=swap");
+/* @import removed — Raleway + Crimson Text now loaded via <link> in HTML */
 body {
   overflow-x: hidden;
   position: relative;
 }
 
 body {
-  font-family: "Crimson Text", serif;
+  font-family: var(--cm-font-body);
   font-weight: 400;
   line-height: 28px;
-  color: var(--body-color);
+  color: var(--cm-text);
   font-size: 14px;
-  background-color: var(--lighter-color);
+  background-color: var(--cm-background);
 }
 
 a {
@@ -60,14 +78,14 @@ a.more {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Raleway", sans-serif;
+  font-family: var(--cm-font-heading);
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
 .animated-hero-section__text {
-  font-family: "Raleway", sans-serif;
+  font-family: var(--cm-font-heading);
   text-transform: uppercase;
 }
 
@@ -77,17 +95,31 @@ h1, h2, h3, h4, h5, h6 {
   padding-bottom: 20px;
 }
 .custom-navbar .navbar-brand {
-  font-family: "Raleway", sans-serif;
+  font-family: var(--cm-font-heading);
   font-size: 32px;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  color: var(--cm-dark) !important;
+  display: flex;
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.custom-navbar .navbar-brand img {
+  height: 48px;
+  width: auto;
+  display: block;
 }
 .custom-navbar .navbar-brand > span {
   opacity: 0.4;
 }
 .custom-navbar .navbar-toggler {
-  border-color: transparent;
+  border-color: var(--cm-dark);
+}
+/* Dark hamburger icon — readable on the orange navbar (6.63:1) */
+.custom-navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23090808' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 .custom-navbar .navbar-toggler:active,
 .custom-navbar .navbar-toggler:focus {
@@ -102,7 +134,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .custom-navbar .custom-navbar-nav li a {
   font-weight: 500;
-  color: white !important;
+  color: var(--cm-dark) !important;
   -webkit-transition: 0.3s all ease;
   -o-transition: 0.3s all ease;
   transition: 0.3s all ease;
@@ -115,7 +147,7 @@ h1, h2, h3, h4, h5, h6 {
     bottom: 0;
     left: 8px;
     right: 8px;
-    background: var(--secondary-color);
+    background: var(--cm-dark);
     height: 5px;
     opacity: 1;
     visibility: visible;
@@ -182,11 +214,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 .hero h1 {
   font-weight: 700;
-  color: var(--light-color);
+  color: var(--cm-dark);
   margin-bottom: 30px;
 }
 .hero p {
-  color: var(--light-color);
+  color: var(--cm-dark);
   margin-bottom: 30px;
 }
 .hero .hero-img-wrap {
@@ -280,35 +312,38 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: none;
 }
 .btn.btn-primary {
-  background: var(--secondary-color);
-  border-color: var(--secondary-color);
+  background: var(--cm-secondary);
+  border-color: var(--cm-secondary);
 }
 .btn.btn-primary:hover {
-  background: var(--primary-color);
-  border-color: var(--primary-color);
+  background: var(--cm-primary);
+  border-color: var(--cm-primary);
+  color: var(--cm-dark);   /* dark text on orange — 6.63:1 */
 }
 .btn.btn-secondary {
-  color: var(--dark-color);
-  background: var(--secondary-color);
-  border-color: var(--secondary-color);
+  color: var(--cm-light);  /* light text on brown — 4.99:1 */
+  background: var(--cm-secondary);
+  border-color: var(--cm-secondary);
 }
 .btn.btn-secondary:hover {
-  background: var(--secondary-color);
-  border-color: var(--secondary-color);
+  background: var(--cm-secondary);
+  border-color: var(--cm-secondary);
 }
+/* On the orange hero background: dark border+text for AA (6.63:1) */
 .btn.btn-white-outline {
   background: transparent;
   border-width: 2px;
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--cm-dark);
+  color: var(--cm-dark);
 }
 .btn.btn-white-outline:hover {
-  border-color: var(--light-color);
-  color: var(--light-color);
+  border-color: var(--cm-dark);
+  color: var(--cm-dark);
 }
 
 .section-title {
-  font-family: "Raleway", sans-serif;
-  color: var(--dark-color);
+  font-family: var(--cm-font-heading);
+  color: var(--cm-dark);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -634,15 +669,15 @@ h1, h2, h3, h4, h5, h6 {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 2px solid var(--primary-color);
+  border: 2px solid var(--cm-secondary);  /* #9B5940 on #F6F6F6 = 4.99:1 ✓ */
   position: absolute;
   left: 0;
   top: 8px;
 }
 
-/* Style ordered list markers with primary color */
+/* Style ordered list markers — secondary #9B5940 on #F6F6F6 = 4.99:1 ✓ */
 ol li::marker {
-  color: var(--primary-color);
+  color: var(--cm-secondary);
   font-weight: 700;
 }
 
@@ -662,7 +697,7 @@ ol li::marker {
   transition: 0.3s all ease;
 }
 .popular-product .product-item-sm a:hover {
-  color: rgba(47, 47, 47, 0.5);
+  color: rgba(var(--cm-dark-rgb), 0.5);
 }
 .popular-product .product-item-sm p {
   line-height: 1.4;
@@ -742,15 +777,15 @@ ol li::marker {
   height: 58px;
   line-height: 58px;
   border-radius: 50%;
-  background: rgba(59, 93, 80, 0.1);
-  color: var(--dark-color);
+  background: rgba(var(--cm-primary-rgb), 0.1);  /* brand orange tint */
+  color: var(--cm-dark);
   -webkit-transition: 0.3s all ease;
   -o-transition: 0.3s all ease;
   transition: 0.3s all ease;
 }
 .testimonial-slider-wrap #testimonial-nav > button:hover, .testimonial-slider-wrap #testimonial-nav > button:focus {
-  background: var(--primary-color);
-  color: var(--light-color);
+  background: var(--cm-primary);
+  color: var(--cm-dark);  /* dark text on orange — 6.63:1 ✓ */
 }
 .testimonial-slider-wrap #testimonial-nav .prev {
   left: -10px;
@@ -846,7 +881,7 @@ ol li::marker {
   padding: 80px 0;
 }
 body {
-  background: var(--light-color);
+  background: var(--cm-background);
 }
 .footer-section .relative {
   position: relative;
@@ -859,7 +894,7 @@ body {
   transition: 0.3s all ease;
 }
 .footer-section a:hover {
-  color: rgba(47, 47, 47, 0.5);
+  color: rgba(var(--cm-dark-rgb), 0.5);
 }
 .footer-section .subscription-form {
   margin-bottom: 40px;
@@ -876,20 +911,20 @@ body {
 .footer-section .subscription-form h3 {
   font-size: 18px;
   font-weight: 500;
-  color: var(--primary-color);
+  color: var(--cm-secondary);  /* #9B5940 on #F6F6F6 = 4.99:1 ✓ */
 }
 .footer-section .subscription-form .form-control {
   height: 50px;
   border-radius: 10px;
-  font-family: "Crimson Text", serif;
+  font-family: var(--cm-font-body);
 }
 .footer-section .subscription-form .form-control:active,
 .footer-section .subscription-form .form-control:focus {
   -webkit-box-shadow: none;
   box-shadow: none;
-  border-color: var(--primary-color);
-  -webkit-box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
-  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
+  border-color: var(--cm-secondary);  /* #9B5940 on white = 4.99:1 ✓ */
+  -webkit-box-shadow: 0 1px 4px 0 rgba(var(--cm-dark-rgb), 0.2);
+  box-shadow: 0 1px 4px 0 rgba(var(--cm-dark-rgb), 0.2);
 }
 .footer-section .subscription-form .form-control::-webkit-input-placeholder {
   font-size: 14px;
@@ -931,12 +966,18 @@ body {
   font-size: 32px;
   font-weight: 700;
   text-decoration: none;
-  color: var(--primary-color);
-  font-family: "Raleway", sans-serif;
+  color: var(--cm-secondary);  /* #9B5940 on #F6F6F6 = 4.99:1 ✓ */
+  font-family: var(--cm-font-heading);
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+}
+.footer-section .footer-logo-wrap .footer-logo img {
+  height: 48px;
+  width: auto;
 }
 .footer-text-logo {
-  font-family: "Raleway", sans-serif;
+  font-family: var(--cm-font-heading);
   text-transform: uppercase;
   font-weight: 700;
 }
@@ -953,13 +994,13 @@ body {
   text-align: center;
   line-height: 40px;
   display: inline-block;
-  background: var(--light-color);
-  color: var(--primary-color);
+  background: var(--cm-light);
+  color: var(--cm-secondary);  /* #9B5940 on #F6F6F6 = 4.99:1 ✓ */
   border-radius: 50%;
 }
 .footer-section .custom-social li a:hover {
-  background: var(--primary-color) !important;
-  color: var(--light-color);
+  background: var(--cm-primary) !important;
+  color: var(--cm-dark);  /* dark on orange — 6.63:1 ✓ */
 }
 .footer-section .border-top {
   border-color: var(--light-color);
@@ -972,7 +1013,7 @@ body {
 }
 .copyright a:hover {
   text-decoration: underline;
-  color: var(--primary-color);
+  color: var(--cm-secondary);  /* #9B5940 on #F6F6F6 = 4.99:1 ✓ */
 }
 
 .untree_co-section {
@@ -982,15 +1023,15 @@ body {
 .form-control {
   height: 50px;
   border-radius: 10px;
-  font-family: "Crimson Text", serif;
+  font-family: var(--cm-font-body);
 }
 .form-control:active,
 .form-control:focus {
   -webkit-box-shadow: none;
   box-shadow: none;
-  border-color: var(--primary-color);
-  -webkit-box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
-  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
+  border-color: var(--cm-secondary);  /* #9B5940 on white = 4.99:1 ✓ */
+  -webkit-box-shadow: 0 1px 4px 0 rgba(var(--cm-dark-rgb), 0.2);
+  box-shadow: 0 1px 4px 0 rgba(var(--cm-dark-rgb), 0.2);
 }
 .form-control::-webkit-input-placeholder {
   font-size: 14px;
@@ -1016,9 +1057,9 @@ body {
   height: 50px;
   line-height: 50px;
   text-align: center;
-  background: var(--primary-color);
+  background: var(--cm-primary);
   margin-right: 20px;
-  color: var(--light-color);
+  color: var(--cm-dark);  /* dark text on orange — 6.63:1 ✓ */
 }
 
 textarea {
@@ -1039,14 +1080,14 @@ textarea {
   text-align: center;
   border-width: 0px !important;
   vertical-align: middle;
-  color: rgba(0, 0, 0, 0.8);
+  color: var(--cm-dark);
   font-size: 18px;
 }
 .site-blocks-table td {
   padding: 20px;
   text-align: center;
   vertical-align: middle;
-  color: rgba(0, 0, 0, 0.8);
+  color: var(--cm-dark);
 }
 .site-blocks-table tbody tr:first-child td {
   border-top: 1px solid var(--primary-color) !important;
@@ -1073,7 +1114,7 @@ textarea {
 }
 
 .text-primary {
-  color: var(--primary-color) !important;
+  color: var(--cm-secondary) !important;  /* #9B5940 on #F6F6F6 = 4.99:1 ✓ */
 }
 
 .thankyou-icon {
@@ -1086,7 +1127,7 @@ textarea {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: rgba(var(--primary-color-rgb), 0.2);
+  background: rgba(var(--cm-primary-rgb), 0.2);
 }
 p, li {
   font-size: 1.125rem;
@@ -1114,17 +1155,16 @@ p, li {
   box-shadow: none;
 }
 
-/* 3. Nav — sits on a dark (#090808) background; dark outline is invisible,
-      use a near-white ring instead. */
+/* 3. Nav — sits on the orange (#D67E4F) background; use dark ring (6.63:1) */
 .custom-navbar a:focus-visible,
 .custom-navbar button:focus-visible {
-  outline-color: var(--light-color);
+  outline-color: var(--cm-dark);
   outline-offset: 4px;
 }
 
-/* 4. Hero section — orange (#d67e4f) background; use dark ring for contrast */
+/* 4. Hero section — orange (#D67E4F) background; dark ring (6.63:1) */
 .hero :focus-visible {
-  outline-color: var(--dark-color);
+  outline-color: var(--cm-dark);
 }
 
 /* 5. Form inputs — show ring on :focus (any input method) because the user

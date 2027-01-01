@@ -44,17 +44,68 @@ The website is hosted on Hostico. The GitHub Actions workflow `.github/workflows
 
 The upload excludes `.git/**`, `.github/**`, `.githooks/**`, `scripts/**`, `node_modules/**`, `.DS_Store`, `.gitignore`, `.gitattributes`, `README.md`, `readme.md`, `AGENTS.md` and `CHANGELOG.md`. Note: before this PR the exclude value used a multi-line YAML block that `SamKirkland/FTP-Deploy-Action@4.0.0` does not parse; no files were excluded. The first deployment after merging this PR will remove previously tracked copies of these files from the server.
 
-## Brand
+## Brand manual
 
-| Colour | Hex |
-| --- | --- |
-| Primary | `#d67e4f` |
-| Secondary | `#9B5940` |
-| Tertiary | `#693A32` |
-| Dark | `#090808` |
-| Light | `#F6F6F6` |
+### Palette
 
-Fonts: **Raleway** and **Crimson Text**, referenced in `css/style.css`. Note: the `@import` for Google Fonts is placed after other CSS rules in that file; browsers ignore it in that position. This is a known issue and is not fixed in this PR.
+| CSS token | Hex | Role | Usage |
+| --- | --- | --- | --- |
+| `--cm-primary` | `#D67E4F` | Signature orange | Hero background, navbar background, `.btn-primary` hover, decorative SVG dots. **Always pair with `--cm-dark` text on these backgrounds.** Never use as small text on a light background (contrast 2.79:1, fails AA). |
+| `--cm-secondary` | `#9B5940` | Accessible action | Buttons (`.btn-primary` default state), links, readable text on light backgrounds, footer wordmark, list markers. Contrast on `#F6F6F6`: 4.99:1 ✓. |
+| `--cm-tertiary` | `#693A32` | Dark brown accent | Focus rings, hover states, muted text. Contrast on `#F6F6F6`: 8.63:1 ✓. |
+| `--cm-dark` | `#090808` | Near-black | Body text, headings, all text on orange backgrounds. Contrast on `#D67E4F`: 6.63:1 ✓. Contrast on `#F6F6F6`: 18.51:1 ✓. |
+| `--cm-light` | `#F6F6F6` | Off-white | Page background, text on dark or brown surfaces. |
+
+Define and consume these tokens through the `--cm-*` custom properties in `css/style.css (:root)`. The file also keeps legacy aliases (`--primary-color`, `--secondary-color`, etc.) pointing to the canonical tokens.
+
+### Contrast rules
+
+- **Dark text on orange**: always use `#090808` (`--cm-dark`) on `#D67E4F` (`--cm-primary`) backgrounds — ratio 6.63:1, passes WCAG 2.2 AA for all text sizes.
+- **Orange is a background colour, not a text colour**: `#D67E4F` on `#F6F6F6` is only 2.79:1 — use `#9B5940` (`--cm-secondary`) instead for text on light backgrounds.
+- **Minimum**: 4.5:1 for normal text, 3:1 for large text (≥ 24 px regular or ≥ 18.66 px bold) and non-text UI elements.
+
+### Typography
+
+| Role | Family | CSS token | Weights in use |
+| --- | --- | --- | --- |
+| Headings | Raleway | `--cm-font-heading` | 500 (nav), 600 (buttons), 700 (headings), 800 (wordmark) |
+| Body | Crimson Text | `--cm-font-body` | 400 (body), 600 (semibold), 700 (bold) |
+
+Fonts are loaded via `<link rel="stylesheet">` and two `<link rel="preconnect">` tags in every HTML page, with `display=swap`. The Google Fonts `@import` that previously appeared after other CSS rules (causing browsers to ignore it) has been removed.
+
+Fallbacks: `"Raleway", Arial, Helvetica, sans-serif` and `"Crimson Text", Georgia, "Times New Roman", serif`.
+
+### Logo
+
+The primary logo is the wooden diamond-frame with **CUSTOMOB** lettering, the M in the brand orange. The logo files are stored in `assets/favicon/`:
+
+| File | Size | Use |
+| --- | --- | --- |
+| `web-app-manifest-192x192.png` | 192 × 192 px | Header and footer logo (displayed at 48 px height) |
+| `web-app-manifest-512x512.png` | 512 × 512 px | High-DPI contexts, social sharing |
+| `apple-touch-icon.png` | 180 × 180 px | iOS home screen |
+| `favicon-96x96.png` | 96 × 96 px | Browser favicon |
+| `favicon.ico` | multi-size | Legacy browser favicon |
+| `favicon.svg` | vector wrapper | Modern SVG favicon (wraps an embedded PNG) |
+
+**Usage rules:**
+- Always set `alt="CustoMob"` and explicit `width`/`height` attributes when embedding as `<img>`.
+- Do not recolour, stretch or apply effects to the logo artwork.
+- Minimum display size: 32 px height.
+- Clear space: at least 25 % of the logo height on all sides.
+- No approved monochrome or reversed variant exists; do not create one without George's approval.
+
+### Slogan
+
+`Tu visezi, noi proiectăm.`
+
+Use the Romanian diacritics (ă, î, etc.). End with a full stop when used as a sentence, omit it when used as a label. Do not substitute a different phrase.
+
+### Favicon and theme colour
+
+- All pages link the modern `assets/favicon/` set only (the legacy green-tree `favicon.png` is no longer linked).
+- Every page has `<meta name="theme-color" content="#D67E4F">` so mobile browsers tint the address bar in the brand orange.
+- `assets/favicon/site.webmanifest` sets `"theme_color": "#D67E4F"` and `"background_color": "#F6F6F6"`.
 
 ## Third-party services
 
